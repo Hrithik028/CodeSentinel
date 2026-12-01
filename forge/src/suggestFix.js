@@ -6,12 +6,23 @@ export const SUGGESTION_PREFIX = 'AI-generated suggestion (advisory only)';
 const MAX_EXCERPT_CHARS = 400;
 const MAX_SUGGESTION_CHARS = 4000;
 
+// Short credential formats the generic 24-char mask misses: AWS access key IDs, Slack and
+// Stripe keys, JWTs and PEM private-key headers.
+const KNOWN_CREDENTIALS = new RegExp([
+  String.raw`\b(?:AKIA|ASIA|ABIA|ACCA|AGPA|AIDA|AIPA|ANPA|ANVA|AROA|APKA)[A-Z0-9]{16}\b`,
+  String.raw`\bxox[abposr]-[A-Za-z0-9-]{8,}`,
+  String.raw`\b(?:sk|rk|pk)_(?:live|test)_[A-Za-z0-9]{8,}`,
+  String.raw`\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*`,
+  String.raw`-----BEGIN [A-Z ]*PRIVATE KEY-----`
+].join('|'), 'g');
+
 // Defence in depth on top of the scanner's SEC001 redaction: mask everything after a
 // credential-like key's assignment to the end of the line, and any long token-like run before it leaves the site.
 export function redactForLlm(text) {
   return String(text ?? '')
     .slice(0, MAX_EXCERPT_CHARS)
     .replace(/((?:api[_-]?key|secret|password|passwd|pwd|token|private[_-]?key|auth\w*|credential\w*)["'`]?\]?\s*[:=]).*$/gim, '$1 [REDACTED]')
+    .replace(KNOWN_CREDENTIALS, '[REDACTED]')
     .replace(/\b(?:[A-Za-z0-9+/_-]{24,}|[A-Fa-f0-9]{32,})\b/g, '[REDACTED]');
 }
 

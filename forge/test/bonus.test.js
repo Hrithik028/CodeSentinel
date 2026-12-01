@@ -102,6 +102,16 @@ test('parseIssue survives the ADF round trip', () => {
   assert.equal(parsed.file, finding.file);
 });
 
+test('redactForLlm masks short known credential formats on lines no rule flagged', () => {
+  assert.equal(redactForLlm("el.innerHTML = 'AKIAIOSFODNN7EXAMPLE';"), "el.innerHTML = '[REDACTED]';");
+  assert.equal(redactForLlm('use(ASIAY34FZKBOKMUTVV7A)'), 'use([REDACTED])');
+  assert.equal(redactForLlm("post('xoxb-1234-5678-abcdEFGH')"), "post('[REDACTED]')");
+  assert.equal(redactForLlm('charge(sk_live_4eC39HqLyjWD)'), 'charge([REDACTED])');
+  assert.equal(redactForLlm("h = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0In0.sig'"), "h = '[REDACTED]'");
+  assert.equal(redactForLlm('-----BEGIN RSA PRIVATE KEY-----'), '[REDACTED]');
+  assert.equal(redactForLlm('const AKIAS = 1;'), 'const AKIAS = 1;');
+});
+
 test('redactForLlm masks credentials and long tokens', () => {
   assert.equal(redactForLlm('const apiKey = "abc12345xyz";'), 'const apiKey = [REDACTED]');
   assert.equal(redactForLlm('auth = "ab`cd-efgh"'), 'auth = [REDACTED]');
