@@ -78,8 +78,9 @@ export function createResolvers({ store, queue, canAdminister, canBrowse, canAdm
         configured: true,
         projectKey,
         repoUrl: repo?.repoUrl ?? null,
-        lastScan: await config.lastScanFor(repo),
-        scan: (await store.getLatestScan(projectKey)) ?? null,
+        // An unlinked project keeps its stored scan, but the gadget must not present it as current.
+        lastScan: repo ? await config.lastScanFor(repo) : null,
+        scan: repo ? (await store.getLatestScan(projectKey)) ?? null : null,
         running: repo ? await scanStatus(repo.repoUrl) : null
       };
     },

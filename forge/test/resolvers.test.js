@@ -89,6 +89,19 @@ test('posture respects browse permission and reports unconfigured gadgets', asyn
   await assert.rejects(resolvers.getPosture({ payload: { projectKey: 'SEC' }, context: {} }), /access/);
 });
 
+test('posture hides the stored scan of an unlinked project', async () => {
+  const { store, resolvers } = await setup();
+  await resolvers.saveRepo({ payload: { repoUrl: 'a/b' }, context: ctx });
+  await store.setLatestScan('SEC', { summary: { score: 25, grade: 'F' }, findings: [] });
+  assert.equal((await resolvers.getPosture({ payload: { projectKey: 'SEC' }, context: {} })).scan.summary.score, 25);
+  await resolvers.unlinkRepo({ payload: {}, context: ctx });
+  const posture = await resolvers.getPosture({ payload: { projectKey: 'SEC' }, context: {} });
+  assert.equal(posture.configured, true);
+  assert.equal(posture.repoUrl, null);
+  assert.equal(posture.scan, null);
+  assert.equal(posture.lastScan, null);
+});
+
 test('saving without issueType keeps the stored issue type', async () => {
   const { store, resolvers } = await setup();
   await resolvers.saveRepo({ payload: { repoUrl: 'a/b', issueType: 'Vulnerability' }, context: ctx });

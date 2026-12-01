@@ -73,7 +73,7 @@ Scopes: `read:jira-work`, `write:jira-work`, `storage:app`. Egress (`external.fe
 
 ## Data and security
 
-See [storage schema](storage-schema.md) and [ADR 0003](../adr/0003-security-model.md). In short: the scan token is stored only as a SHA-256 hash and shown once; the PAT is stored with Forge secret storage and never returned to the browser; nothing logs tokens, PATs or file contents; LLM calls are opt-in per repo and send only `ruleId` + the already-redacted excerpt.
+See [storage schema](storage-schema.md) and [ADR 0003](../adr/0003-security-model.md). In short: the scan token is stored only as a SHA-256 hash and shown once; the PAT is stored with Forge secret storage and never returned to the browser; nothing logs tokens, PATs or file contents; LLM calls are opt-in per repo and send only `ruleId` + the already-redacted excerpt, masked again for known credential formats (e.g. AWS `AKIA…` key IDs) by `redactForLlm`. The gadget shows a "not linked" state for an unlinked project instead of its last stored scan.
 
 ## Code sharing
 

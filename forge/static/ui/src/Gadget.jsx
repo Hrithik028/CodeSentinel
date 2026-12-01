@@ -34,10 +34,13 @@ export default function Gadget({ context }) {
   if (!data?.configured) return <SectionMessage title="Choose a project">Edit this gadget and pick a project linked to CodeSentinel.</SectionMessage>;
 
   const { scan, lastScan, running, repoUrl } = data;
+  if (!repoUrl) {
+    return <SectionMessage title={`${data.projectKey} is not linked to CodeSentinel`}>Link a repository on the project’s CodeSentinel page, or edit this gadget and pick a linked project.</SectionMessage>;
+  }
   if (!scan) {
     return (
       <SectionMessage title={`No scans for ${data.projectKey} yet`}>
-        <p>{repoUrl ? `Waiting for the first report from ${repoUrl.replace('https://github.com/', '')}.` : 'Link a repository on the project’s CodeSentinel page.'}</p>
+        <p>{`Waiting for the first report from ${repoUrl.replace('https://github.com/', '')}.`}</p>
         {running && <p><Lozenge appearance="inprogress">Scanning</Lozenge></p>}
       </SectionMessage>
     );

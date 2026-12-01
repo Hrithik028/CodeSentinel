@@ -32,6 +32,7 @@
 - **LLM opt-in:** Suggest fix is off unless `llmOptIn` is set for the repo.
   - The `codesentinel` label is not trusted: the issue must match a stored `fp:` record (same issue key, project and linked repo). Rule and excerpt come from app storage (the `fp:` record, falling back to the latest scan), not the editable issue text.
   - It sends only `ruleId`, title, remediation and the redacted excerpt.
+  - Before sending, the excerpt is masked again: values after credential-like keys, runs of 24+ token characters, and short known formats (AWS access key IDs such as `AKIA…`/`ASIA…`, Slack `xox?-`, Stripe `sk_/rk_/pk_live|test_`, JWTs, PEM private-key headers), even on lines no rule flagged.
   - The reply is posted as a comment prefixed `AI-generated suggestion (advisory only)`.
   - It never changes code or issue state.
 - **Deterministic decisions:** only the scanner decides whether issues are created or resolved; the LLM never does.
