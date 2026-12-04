@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Marketplace | Yes | Listing submitted early; the review ticket link is enough for judging |
 | Rovo agent | Yes | `rovo:agent` "CodeSentinel Security Analyst" with actions `getSecurityPosture` and `listOpenFindings` |
-| Atlassian MCP | Yes | `rovo:mcp` module `codesentinel-mcp` exposing the two Rovo actions as tools for Rovo Studio agents and MCP clients; plus the `mcp-trigger` web trigger with JSON-RPC `initialize`, `tools/list` and `tools/call`, exposing `get_security_posture` and `list_open_findings` |
+| Atlassian MCP | Yes | `rovo:mcp` module `codesentinel-mcp` exposing the three read-only Rovo actions as tools for Rovo Studio agents and MCP clients; plus the `mcp-trigger` web trigger with JSON-RPC `initialize`, `tools/list` and `tools/call`, exposing `get_security_posture` and `list_open_findings` |
 | Teamwork Graph | **No** | — |
 
 ## Why not Teamwork Graph
@@ -22,5 +22,5 @@
 
 ## Consequences
 
-- Rovo and MCP read the same storage (`scan:{projectKey}:latest` and `fp:` records). They add no new data paths.
+- Rovo and MCP read the same storage (`scan:{projectKey}:latest` and `fp:` records). The read-only actions add no new data paths; `start-security-scan` reuses the Scan now resolver and its project-administrator check.
 - Teamwork Graph stays an explicit non-goal. Revisit it only if CodeSentinel later stores cross-tool relationships, such as finding ↔ PR ↔ deploy ↔ incident.

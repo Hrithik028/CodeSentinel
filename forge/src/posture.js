@@ -1,3 +1,7 @@
+import { RULES } from './shared/rules.js';
+import { historyKey } from './processReport.js';
+
+const RULES_BY_ID = new Map(RULES.map((rule) => [rule.id, rule]));
 const SEVERITY_ORDER = ['critical', 'high', 'medium', 'low'];
 export const SEVERITIES = new Set(SEVERITY_ORDER);
 
@@ -17,6 +21,7 @@ export async function getSecurityPosture(store, { projectKey, canBrowse = async 
   const records = await store.allFingerprintRecords();
   for (const repo of await linkedProjects(store, { projectKey, canBrowse })) {
     const scan = await store.getLatestScan(repo.projectKey);
+    const history = await store.getConfig(historyKey(repo.projectKey));
     projects.push({
       projectKey: repo.projectKey,
       repoUrl: repo.repoUrl,
@@ -27,7 +32,9 @@ export async function getSecurityPosture(store, { projectKey, canBrowse = async 
       source: scan?.source ?? null,
       scannedAt: scan?.receivedAt ?? null,
       commit: scan?.commit ?? null,
-      delta: scan?.delta ? { scoreDelta: scan.delta.scoreDelta, newFindings: scan.delta.newFindings, fixedFindings: scan.delta.fixedFindings } : null
+      delta: scan?.delta ? { scoreDelta: scan.delta.scoreDelta, newFindings: scan.delta.newFindings, fixedFindings: scan.delta.fixedFindings } : null,
+      // Scores of the most recent scans, oldest first.
+      trend: history?.repoUrl === repo.repoUrl ? history.points.slice(-10).map(({ at, score }) => ({ at, score })) : []
     });
   }
   return { projects };
@@ -56,4 +63,32 @@ export async function listOpenFindings(store, { projectKey, severity, limit = 20
   }
   findings.sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) || a.projectKey.localeCompare(b.projectKey));
   return { findings: findings.slice(0, cap), total: findings.length };
+}
+
+// Rule explanation and remediation for the finding behind one CodeSentinel Jira issue.
+export async function explainFinding(store, { issueKey, canBrowse = async () => true } = {}) {
+  const key = String(issueKey ?? '').trim().toUpperCase();
+  if (!/^[A-Z][A-Z0-9_]*-\d+$/.test(key)) throw new RangeError('issueKey must look like SEC-1');
+  const repos = (await store.getConfig('repos')) ?? [];
+  const record = (await store.allFingerprintRecords()).find((item) => item.issueKey === key
+    && repos.some((repo) => repo.projectKey === item.projectKey && repo.repoUrl === item.repoUrl));
+  if (!record || !(await canBrowse(record.projectKey))) return { found: false, issueKey: key };
+  const rule = RULES_BY_ID.get(record.ruleId);
+  return {
+    found: true,
+    issueKey: key,
+    projectKey: record.projectKey,
+    status: record.status,
+    ruleId: record.ruleId,
+    title: rule?.title ?? null,
+    severity: record.severity,
+    category: rule?.category ?? null,
+    file: record.file,
+    line: record.line,
+    excerpt: record.excerpt ?? null,
+    why: rule?.message ?? null,
+    remediation: rule?.remediation ?? null,
+    firstSeenAt: record.firstSeenAt ?? null,
+    resolvedAt: record.resolvedAt ?? null
+  };
 }

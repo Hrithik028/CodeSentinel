@@ -27,7 +27,7 @@ Security scanners produce reports that nobody triages. Teams work from tickets. 
   - **App scan:** the app reads the repo through the GitHub REST API with a read-only PAT, on **Scan now** and hourly, in resumable chunks.
 - Every `critical`/`high` finding becomes **one** Jira issue with location, redacted excerpt, remediation and a fingerprint. Rescans skip known findings; fixed findings get a comment and move to Done.
 - A **dashboard gadget** shows score, grade, severity counts, the delta since the previous scan and a findings table linked to issues.
-- **Rovo agent** "CodeSentinel Security Analyst" answers posture questions with the `get-security-posture` and `list-open-findings` actions.
+- **Rovo agent** "CodeSentinel Security Analyst" answers posture questions with the `get-security-posture` and `list-open-findings` actions, explains any issue and its fix with `explain-finding`, and starts a scan with `start-security-scan`.
 - **Rovo MCP:** the `rovo:mcp` module `codesentinel-mcp` exposes the same actions as tools for Rovo Studio agents and MCP clients. A token-protected JSON-RPC MCP web trigger also works with MCP Inspector.
 - **Suggest fix** (opt-in) posts an advisory LLM comment built only from rule metadata and the redacted one-line excerpt.
 

@@ -94,9 +94,9 @@ The PAT is kept in KVS secret storage (`pat:{repoUrl}`) and sent only as the `Au
 
 ## Bonus modules
 
-- **Rovo** (`get-security-posture`, `list-open-findings`, agent `codesentinel-agent`): reads stored scans through `src/posture.js`. Results are filtered to the projects the calling user can browse.
+- **Rovo** (`get-security-posture`, `list-open-findings`, `explain-finding`, `start-security-scan`, agent `codesentinel-agent`): reads stored scans through `src/posture.js`; `start-security-scan` queues an app-side scan for project administrators. Results are filtered to the projects the calling user can browse.
 - **Rovo MCP** (`rovo:mcp` module `codesentinel-mcp`): exposes the two Rovo actions as tools for Rovo Studio agents and MCP clients.
-- **MCP** (`mcp-trigger`): JSON-RPC 2.0 over HTTP POST, protocol `2025-06-18`. Supports `initialize`, `ping`, `tools/list` and `tools/call` with `get_security_posture` and `list_open_findings`. It authenticates with `Authorization: Bearer <MCP token>`. A Jira admin generates the token on the CodeSentinel page; only its hash is stored, in `config:mcp`. See `docs/spec/mcp-tools.md`.
+- **MCP** (`mcp-trigger`): JSON-RPC 2.0 over HTTP POST, protocol `2025-06-18`. Supports `initialize`, `ping`, `tools/list` and `tools/call` with `get_security_posture`, `list_open_findings` and `explain_finding`. It authenticates with `Authorization: Bearer <MCP token>`. A Jira admin generates the token on the CodeSentinel page; only its hash is stored, in `config:mcp`. See `docs/spec/mcp-tools.md`.
 - **Suggest fix** (issue action): reads the issue as the user and requires the project's `llmOptIn`. It sends only the rule metadata and the one-line excerpt, re-redacted by `redactForLlm`, to an OpenAI-compatible endpoint. The suggestion is added as a comment starting with `AI-generated suggestion (advisory only)`. Configure it with:
   ```bash
   forge variables set --encrypt LLM_API_KEY <key>
