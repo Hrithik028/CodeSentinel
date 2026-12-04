@@ -2,7 +2,7 @@
 
 ## Rovo MCP module
 
-The `rovo:mcp` module `codesentinel-mcp` (name "CodeSentinel MCP") exposes the `get-security-posture` and `list-open-findings` actions as tools. Customers add them to their own agents in Rovo Studio or connect them to MCP-compatible clients through the Rovo MCP server. They use the same functions and per-user project filtering as the Rovo agent.
+The `rovo:mcp` module `codesentinel-mcp` (name "CodeSentinel MCP") exposes the `get-security-posture`, `list-open-findings` and `explain-finding` actions as tools (the `start-security-scan` action is available to the Rovo agent only). Customers add them to their own agents in Rovo Studio or connect them to MCP-compatible clients through the Rovo MCP server. They use the same functions and per-user project filtering as the Rovo agent.
 
 ## Web trigger MCP server
 
@@ -21,7 +21,7 @@ CodeSentinel exposes a minimal [Model Context Protocol](https://modelcontextprot
 | `initialize` | `{ protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "codesentinel", version } }` |
 | `notifications/initialized` | HTTP 202, no body |
 | `ping` | `{}` |
-| `tools/list` | The two tools below |
+| `tools/list` | The three tools below |
 | `tools/call` | `{ content: [{ type: "text", text: "<JSON>" }], structuredContent: {…} }` |
 
 ## Tools
@@ -53,6 +53,14 @@ Output (`structuredContent`):
 Input: `{ "projectKey": "SEC", "severity": "critical" | "high" | "medium" | "low", "limit": 20 }` (all optional; `limit` 1–100, default 20).
 
 Output: `{ "findings": [{ ruleId, title, severity, file, line, excerpt, issueKey, projectKey }] }`. Excerpts are the scanner's redacted excerpts; no other file content is ever returned.
+
+### `explain_finding`
+
+Input: `{ "issueKey": "SEC-1" }` (required).
+
+Output: `{ found, issueKey, projectKey, status, ruleId, title, severity, category, file, line, excerpt, why, remediation, firstSeenAt, resolvedAt }`, or `{ found: false, issueKey }` when the issue is not tracked by a linked repository. `why` and `remediation` come from the rule; `excerpt` is the stored redacted excerpt.
+
+`get_security_posture` also returns `trend`: the scores of up to the last 10 scans, oldest first.
 
 ## Testing with MCP Inspector
 

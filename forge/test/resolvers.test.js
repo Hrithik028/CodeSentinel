@@ -100,6 +100,7 @@ test('posture hides the stored scan of an unlinked project', async () => {
   assert.equal(posture.repoUrl, null);
   assert.equal(posture.scan, null);
   assert.equal(posture.lastScan, null);
+  assert.deepEqual(posture.history, []);
 });
 
 test('saving without issueType keeps the stored issue type', async () => {

@@ -1,5 +1,6 @@
 import { AccessError, createConfigService } from './configService.js';
 import { generateToken, hashToken } from './repos.js';
+import { historyKey } from './processReport.js';
 
 const RUNNING = 'running';
 
@@ -74,6 +75,7 @@ export function createResolvers({ store, queue, canAdminister, canBrowse, canAdm
       if (!projectKey) return { configured: false };
       if (!(await canBrowse(projectKey))) throw new AccessError('You do not have access to this project.');
       const repo = await config.repoForProject(projectKey);
+      const history = repo ? await store.getConfig(historyKey(projectKey)) : null;
       return {
         configured: true,
         projectKey,
@@ -81,7 +83,8 @@ export function createResolvers({ store, queue, canAdminister, canBrowse, canAdm
         // An unlinked project keeps its stored scan, but the gadget must not present it as current.
         lastScan: repo ? await config.lastScanFor(repo) : null,
         scan: repo ? (await store.getLatestScan(projectKey)) ?? null : null,
-        running: repo ? await scanStatus(repo.repoUrl) : null
+        running: repo ? await scanStatus(repo.repoUrl) : null,
+        history: repo && history?.repoUrl === repo.repoUrl ? history.points : []
       };
     },
 

@@ -5,6 +5,8 @@ export const MAX_STORED_FINDINGS = 200;
 // Forge KVS values are capped at 240 KiB; keep the published scan well below that.
 export const MAX_STORED_SCAN_BYTES = 200 * 1024;
 const MAX_STORED_EXCERPT = 240;
+export const MAX_HISTORY_POINTS = 30;
+export const historyKey = (projectKey) => `history:${projectKey}`;
 
 const SECRET_RULE = 'SEC001';
 const RESOLVE_COMMENT = 'CodeSentinel no longer detects this finding on the latest scan, so it was transitioned to Done.';
@@ -151,6 +153,12 @@ export async function processReport(rawReport, repo, { source, commit = null, co
     previousSummary: previousScan?.summary ?? null,
     result: { created: result.created, resolved: result.resolved, unchanged: result.unchanged, errors: result.errors.length }
   }, findings));
+
+  // Score history for the gadget trend; it restarts when the project is linked to another repo.
+  const history = await store.getConfig(historyKey(projectKey));
+  const points = history?.repoUrl === repoUrl ? history.points ?? [] : [];
+  points.push({ at: timestamp, score: report.summary?.score ?? null, grade: report.summary?.grade ?? null, source, commit });
+  await store.setConfig(historyKey(projectKey), { repoUrl, points: points.slice(-MAX_HISTORY_POINTS) });
 
   await setLastScan(store, repo, {
     at: timestamp,

@@ -1,5 +1,5 @@
 import { tokenMatches } from './repos.js';
-import { getSecurityPosture, listOpenFindings } from './posture.js';
+import { explainFinding, getSecurityPosture, listOpenFindings } from './posture.js';
 
 export const PROTOCOL_VERSION = '2025-06-18';
 const MAX_BODY_BYTES = 64 * 1024;
@@ -30,6 +30,18 @@ export const TOOLS = [
       additionalProperties: false
     },
     annotations: { readOnlyHint: true }
+  },
+  {
+    name: 'explain_finding',
+    title: 'Explain finding',
+    description: 'Why the finding behind a CodeSentinel Jira issue matters and how to fix it (rule, file, line, redacted excerpt, remediation).',
+    inputSchema: {
+      type: 'object',
+      properties: { issueKey: { type: 'string', description: 'Jira issue key, e.g. SEC-1.' } },
+      required: ['issueKey'],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true }
   }
 ];
 
@@ -48,6 +60,7 @@ export function createMcpHandler({ store, version = '2.0.0' }) {
   async function callTool(name, args) {
     if (name === 'get_security_posture') return getSecurityPosture(store, { projectKey: args.projectKey });
     if (name === 'list_open_findings') return listOpenFindings(store, args);
+    if (name === 'explain_finding') return explainFinding(store, { issueKey: args.issueKey });
     return null;
   }
 

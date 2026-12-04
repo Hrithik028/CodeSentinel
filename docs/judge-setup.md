@@ -31,7 +31,7 @@ Create a Scrum or Kanban software project with key `SEC`, or use any existing pr
 
 - **Gadget:** Dashboards → Create dashboard → Add gadget → **CodeSentinel Security Posture** → choose the project.
 - **Rovo:** open Rovo chat → agents → **CodeSentinel Security Analyst** → ask "What is the security posture of SEC?"
-- **Rovo MCP:** Rovo Studio → create an agent → add tools → **CodeSentinel MCP** (`get-security-posture`, `list-open-findings`). Studio creates a draft agent; delete it afterwards if you don't keep it.
+- **Rovo MCP:** Rovo Studio → create an agent → add tools → **CodeSentinel MCP** (`get-security-posture`, `list-open-findings`, `explain-finding`). Studio creates a draft agent; delete it afterwards if you don't keep it.
 - **MCP web trigger:** on the project page, generate an **MCP token** and copy the MCP URL. Run `npx @modelcontextprotocol/inspector`, choose Streamable HTTP, enter the URL, and add the header `Authorization: Bearer <token>`. The web trigger's tools are `get_security_posture` and `list_open_findings` (snake_case). See `docs/spec/mcp-tools.md`.
 - **Suggest fix (optional):** tick **Allow LLM suggestions** on the project page. Open a CodeSentinel issue → **⋯ → Suggest fix**.
 
