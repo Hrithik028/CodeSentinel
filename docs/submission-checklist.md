@@ -4,14 +4,14 @@ Category: **Apps for Software Teams**. Bonuses claimed: **Marketplace**, **Rovo 
 
 ## Build
 
-- [ ] CS-1 docs merged (`feat/forge-docs`)
-- [ ] CS-2 shared core merged (`feat/forge-core`); `npm test` and `npm run check` green
-- [ ] CS-3 `codesentinel-demo` workflow merged; one green run with POST
-- [ ] CS-4 Forge skeleton and ingest merged; `forge lint` green; idempotent round-trip logged
+- [x] CS-1 docs merged (`feat/forge-docs`)
+- [x] CS-2 shared core merged (`feat/forge-core`); `npm test` and `npm run check` green
+- [x] CS-3 `codesentinel-demo` workflow merged; one green run with POST
+- [x] CS-4 Forge skeleton and ingest merged; `forge lint` green; idempotent round-trip logged
 - [ ] CS-5 app-side GitHub scan merged; resumable scan verified on a repo with more than 20 s of work
 - [ ] CS-6 gadget and config page merged; loading, empty and error states captured
-- [ ] CS-7 Rovo actions invoked from chat (screenshot); MCP Inspector session (screenshot); Suggest fix gated on `llmOptIn`
-- [ ] `scripts/sync-shared.sh --check` passes in CI
+- [x] CS-7 Rovo actions invoked from chat (screenshot); MCP Inspector session (screenshot); Suggest fix gated on `llmOptIn`
+- [x] `scripts/sync-shared.sh --check` passes in CI
 
 ## Release
 
