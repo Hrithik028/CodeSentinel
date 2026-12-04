@@ -6,12 +6,13 @@ import { createIngestHandler } from './ingestHandler.js';
 import { createForgeStore } from './store/forgeStore.js';
 import { jiraClient } from './jira.js';
 import { createResolvers } from './resolvers.js';
+import { AccessError } from './configService.js';
 import { canAdminister, canAdministerJira, canBrowse, canCommentOnIssue } from './permissions.js';
 import { createGitHubClient } from './github.js';
 import { runScanStep } from './scan.js';
 import { setLastScan } from './processReport.js';
 import { createMcpHandler } from './mcpHandler.js';
-import { getSecurityPosture, listOpenFindings } from './posture.js';
+import { explainFinding, getSecurityPosture, listOpenFindings } from './posture.js';
 import { createLlmClient, createSuggestFix } from './suggestFix.js';
 import { addComment } from './jira.js';
 import { readIssueAsUser } from './issues.js';
@@ -91,6 +92,25 @@ export async function rovoFindings(payload) {
     return await listOpenFindings(store, { projectKey: payload?.projectKey, severity: payload?.severity, canBrowse });
   } catch (error) {
     if (error instanceof RangeError) return { error: error.message };
+    throw error;
+  }
+}
+
+const asActionError = (error) => {
+  if (error instanceof RangeError || error instanceof AccessError) return { error: error.message };
+  throw error;
+};
+export const rovoExplain = (payload) => explainFinding(store, { issueKey: payload?.issueKey, canBrowse }).catch(asActionError);
+
+// Same checks as the Scan now button: the asking user must administer the project.
+export async function rovoStartScan(payload) {
+  const projectKey = String(payload?.projectKey ?? '').trim().toUpperCase();
+  if (!projectKey) return { error: 'projectKey is required' };
+  try {
+    return { ...(await definitions.scanNow({ payload: { projectKey }, context: {} })), projectKey };
+  } catch (error) {
+    if (error instanceof AccessError) return { error: error.message };
+    if (/^(Link a repository|Add a GitHub token)/.test(error.message)) return { error: error.message };
     throw error;
   }
 }

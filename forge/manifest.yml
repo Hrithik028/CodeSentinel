@@ -70,12 +70,37 @@ modules:
           type: string
           required: false
           description: Filter by severity (critical, high, medium or low).
+    - key: explain-finding
+      name: Explain finding
+      function: rovo-explain-fn
+      actionVerb: GET
+      description: Explains the finding behind a CodeSentinel Jira issue - rule, file,
+        line, redacted excerpt, why it matters and how to fix it.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key of a CodeSentinel issue, for example SEC-1.
+    - key: start-security-scan
+      name: Start security scan
+      function: rovo-scan-fn
+      actionVerb: TRIGGER
+      description: Starts an app-side CodeSentinel scan of the repository linked to a
+        Jira project. Only project administrators can start a scan.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example SEC.
   rovo:mcp:
     - key: codesentinel-mcp
       name: CodeSentinel MCP
       tools:
         - get-security-posture
         - list-open-findings
+        - explain-finding
   rovo:agent:
     - key: codesentinel-agent
       name: CodeSentinel Security Analyst
@@ -84,16 +109,23 @@ modules:
       prompt: >
         You are the CodeSentinel Security Analyst. Use the get-security-posture
         action for scores, grades and trends, and list-open-findings for
-        specific vulnerabilities. Always cite Jira issue keys, files and lines
+        specific vulnerabilities. When asked to explain or fix an issue, call
+        explain-finding with its Jira issue key and base the fix on its
+        remediation and redacted excerpt. When asked to scan or rescan a
+        project, call start-security-scan, then say the scan was queued and
+        that results appear in a minute or two. Always cite Jira issue keys, files and lines
         from the action results, never invent findings, and remind users that
         findings come from static pattern analysis and may be false positives.
       conversationStarters:
         - What is the security posture of my project?
         - List open critical findings
-        - What changed since the previous scan?
+        - Explain SEC-1 and how to fix it
+        - Start a security scan of my project
       actions:
         - get-security-posture
         - list-open-findings
+        - explain-finding
+        - start-security-scan
   function:
     - key: ingest-fn
       handler: index.ingest
@@ -111,6 +143,10 @@ modules:
       handler: index.rovoPosture
     - key: rovo-findings-fn
       handler: index.rovoFindings
+    - key: rovo-explain-fn
+      handler: index.rovoExplain
+    - key: rovo-scan-fn
+      handler: index.rovoStartScan
 resources:
   - key: main
     path: static/ui/build

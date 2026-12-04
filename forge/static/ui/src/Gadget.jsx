@@ -20,6 +20,28 @@ function Delta({ delta }) {
   return <span style={{ color: 'var(--ds-text-subtle, #626f86)' }}>{parts.length ? parts.join(' · ') : 'No change since last scan'}</span>;
 }
 
+// Score over the last scans; needs at least two points to draw a line.
+function Trend({ history }) {
+  const points = (history ?? []).filter((p) => typeof p.score === 'number').slice(-20);
+  if (points.length < 2) return null;
+  const W = 140, H = 40, pad = 4;
+  const x = (i) => pad + (i * (W - 2 * pad)) / (points.length - 1);
+  const y = (score) => H - pad - (score / 100) * (H - 2 * pad);
+  const line = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.score).toFixed(1)}`).join(' ');
+  const first = points[0].score, last = points[points.length - 1].score;
+  const color = last > first ? '#1f845a' : last < first ? '#c9372c' : '#0c66e4';
+  return (
+    <div title={`Score over the last ${points.length} scans: ${first} to ${last}`} style={{ fontSize: 11, color: 'var(--ds-text-subtle, #626f86)' }}>
+      <svg role="img" aria-label={`Score trend over the last ${points.length} scans, from ${first} to ${last}`} width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ display: 'block' }}>
+        <path d={`${line} L${x(points.length - 1)},${H - pad} L${x(0)},${H - pad} Z`} fill={color} opacity="0.12" />
+        <path d={line} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx={x(points.length - 1)} cy={y(last)} r="3" fill={color} />
+      </svg>
+      Score, last {points.length} scans
+    </div>
+  );
+}
+
 function IssueLink({ issueKey }) {
   if (!issueKey) return <span style={{ color: 'var(--ds-text-subtlest, #8590a2)' }}>n/a</span>;
   return <a href={`/browse/${issueKey}`} onClick={(e) => { e.preventDefault(); router.open(`/browse/${issueKey}`); }}>{issueKey}</a>;
@@ -69,6 +91,7 @@ export default function Gadget({ context }) {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {SEVERITIES.map((s) => <Lozenge key={s} appearance={counts[s] ? SEVERITY_APPEARANCE[s] : 'default'} isBold={s === 'critical' && counts[s] > 0}>{counts[s] ?? 0} {s}</Lozenge>)}
         </div>
+        <Trend history={data.history} />
         <div style={{ marginLeft: 'auto', textAlign: 'right', fontSize: 12 }}>
           <Lozenge appearance={scan.source === 'app' ? 'new' : 'inprogress'}>{scan.source === 'app' ? 'App scan' : 'CI'}</Lozenge>{' '}
           {running && <Lozenge appearance="inprogress">Scanning…</Lozenge>}

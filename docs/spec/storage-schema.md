@@ -66,6 +66,10 @@ Forge-only (secret storage, `kvs.setSecret`/`getSecret`, encrypted, never sent t
 
 The plaintext scan token is generated server-side (`crypto.randomBytes(24)`, base64url), returned to the config page exactly once, and stored only as `scanTokenHash`. Comparison uses `crypto.timingSafeEqual` on the hashes.
 
+### `config:history:{projectKey}`
+
+`{ "repoUrl": "…", "points": [{ "at": "…", "score": 25, "grade": "F", "source": "ci", "commit": "…" }] }`. One point is appended per processed report, capped at the 30 most recent; it restarts when a report arrives for a different repo. It feeds the gadget's score trend and the `trend` field of the posture action.
+
 ### `config:mcp`
 
 `{ "tokenHash": "sha256 hex", "createdAt": "…" }` — bearer token for the MCP endpoint, generated and shown once on the config page.

@@ -36,7 +36,7 @@ Security scanners find problems; teams fix tickets. CodeSentinel closes that gap
 - Findings at `critical` or `high` severity become issues labelled `codesentinel`, `sec-<rule>` and `sev-<severity>`, with location, a redacted excerpt and remediation guidance.
 - Each issue carries a fingerprint. Rescans skip known findings, and findings that disappear are commented and transitioned to Done.
 - **Suggest fix** (opt-in per project) adds an advisory comment generated from the rule metadata and the redacted one-line excerpt only.
-- Rovo: agent `CodeSentinel Security Analyst`, actions `get-security-posture` and `list-open-findings`, exposed to Rovo Studio and MCP clients through the `rovo:mcp` module.
+- Rovo: agent `CodeSentinel Security Analyst`, actions `get-security-posture`, `list-open-findings`, `explain-finding` and `start-security-scan`; the three read-only ones are exposed to Rovo Studio and MCP clients through the `rovo:mcp` module.
 
 Privacy and security: GitHub PATs and scan tokens are stored only as encrypted secrets or hashes, never logged or shown again; file contents are never stored or logged; LLM use is off by default.
 

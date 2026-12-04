@@ -27,7 +27,7 @@ Security scanners produce reports that nobody triages. Teams work from tickets. 
   - **App scan:** the app reads the repo through the GitHub REST API with a read-only PAT, on **Scan now** and hourly, in resumable chunks.
 - Every `critical`/`high` finding becomes **one** Jira issue with location, redacted excerpt, remediation and a fingerprint. Rescans skip known findings; fixed findings get a comment and move to Done.
 - A **dashboard gadget** shows score, grade, severity counts, the delta since the previous scan and a findings table linked to issues.
-- **Rovo agent** "CodeSentinel Security Analyst" answers posture questions with the `get-security-posture` and `list-open-findings` actions.
+- **Rovo agent** "CodeSentinel Security Analyst" answers posture questions with the `get-security-posture` and `list-open-findings` actions, explains any issue and its fix with `explain-finding`, and starts a scan with `start-security-scan`.
 - **Rovo MCP:** the `rovo:mcp` module `codesentinel-mcp` exposes the same actions as tools for Rovo Studio agents and MCP clients. A token-protected JSON-RPC MCP web trigger also works with MCP Inspector.
 - **Suggest fix** (opt-in) posts an advisory LLM comment built only from rule metadata and the redacted one-line excerpt.
 
@@ -63,11 +63,11 @@ Per-project storage for repo links, PR comments for new findings, and more rules
 
 ### Best Agents (Rovo)
 
-The `rovo:agent` **CodeSentinel Security Analyst** answers questions such as "What's the security posture of SEC?" or "Which critical findings are open?" in Rovo chat. It calls two Forge `action` modules, `get-security-posture` (score, grade, severity counts, delta since the previous scan) and `list-open-findings` (filtered by project and severity, with the linked Jira issue keys). Both read the latest stored scan, so answers always match the gadget and the Jira issues. Findings are returned with redacted excerpts only, and the agent declines off-topic questions.
+The `rovo:agent` **CodeSentinel Security Analyst** answers questions such as "What's the security posture of SEC?" or "Which critical findings are open?" in Rovo chat, and it also acts. It calls four Forge `action` modules: `get-security-posture` (score, grade, severity counts, delta and score trend), `list-open-findings` (filtered by project and severity, with the linked Jira issue keys), `explain-finding` (why the finding behind a Jira issue matters and how to fix it) and `start-security-scan` (queues an app-side scan, for project administrators only). The read actions use the stored scans, so answers always match the gadget and the Jira issues. Findings are returned with redacted excerpts only, and the agent declines off-topic questions.
 
 ### Best app with Atlassian MCP
 
-The `rovo:mcp` module `codesentinel-mcp` exposes the same two actions as MCP tools, so any agent built in Rovo Studio can add CodeSentinel's posture and findings as tools. For MCP clients outside Atlassian, a token-protected `mcp-trigger` web trigger speaks JSON-RPC (`initialize`, `tools/list`, `tools/call`) with the tools `get_security_posture` and `list_open_findings`; it was verified with MCP Inspector, and requests with a missing or bad token get 401.
+The `rovo:mcp` module `codesentinel-mcp` exposes the three read-only actions as MCP tools, so any agent built in Rovo Studio can add CodeSentinel's posture, findings and fix explanations as tools. For MCP clients outside Atlassian, a token-protected `mcp-trigger` web trigger speaks JSON-RPC (`initialize`, `tools/list`, `tools/call`) with the tools `get_security_posture`, `list_open_findings` and `explain_finding`; it was verified with MCP Inspector, and requests with a missing or bad token get 401.
 
 ### Best Marketplace published app
 

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createMcpHandler, PROTOCOL_VERSION } from '../src/mcpHandler.js';
-import { getSecurityPosture, listOpenFindings } from '../src/posture.js';
+import { explainFinding, getSecurityPosture, listOpenFindings } from '../src/posture.js';
 import { createSuggestFix, parseIssue, redactForLlm, SUGGESTION_PREFIX } from '../src/suggestFix.js';
-import { processReport, recordKey } from '../src/processReport.js';
+import { historyKey, MAX_HISTORY_POINTS, processReport, recordKey } from '../src/processReport.js';
 import { textToAdf, adfToText } from '../src/adf.js';
 import { buildIssuePayload } from '../src/shared/ingest.js';
 import { generateToken, hashToken } from '../src/repos.js';
@@ -63,7 +63,7 @@ test('MCP initialize, tools/list and tools/call', async () => {
   assert.equal((await call({ jsonrpc: '2.0', method: 'notifications/initialized' })).statusCode, 202);
 
   const list = JSON.parse((await call({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).body);
-  assert.deepEqual(list.result.tools.map((t) => t.name), ['get_security_posture', 'list_open_findings']);
+  assert.deepEqual(list.result.tools.map((t) => t.name), ['get_security_posture', 'list_open_findings', 'explain_finding']);
 
   const posture = JSON.parse((await call({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_security_posture', arguments: { projectKey: 'sec' } } })).body);
   assert.equal(posture.result.structuredContent.projects[0].projectKey, 'SEC');
@@ -195,4 +195,44 @@ test('openIssues still counts issues whose Done transition failed', async () => 
   await processReport({ ...fixture('scan-a.json'), findings: [] }, REPO, { source: 'ci', store, jira });
   assert.ok(before > 0);
   assert.equal((await getSecurityPosture(store, {})).projects[0].openIssues, before);
+});
+
+test('explainFinding returns the rule remediation for a tracked issue only', async () => {
+  const { store } = await seeded();
+  const { findings } = await listOpenFindings(store, { severity: 'critical' });
+  const explained = await explainFinding(store, { issueKey: findings[0].issueKey.toLowerCase() });
+  assert.equal(explained.found, true);
+  assert.equal(explained.ruleId, findings[0].ruleId);
+  assert.equal(explained.file, findings[0].file);
+  assert.ok(explained.why && explained.remediation);
+  assert.doesNotMatch(JSON.stringify(explained), /sk_live|AKIA[0-9A-Z]{16}/);
+  assert.deepEqual(await explainFinding(store, { issueKey: 'SEC-999' }), { found: false, issueKey: 'SEC-999' });
+  assert.equal((await explainFinding(store, { issueKey: findings[0].issueKey, canBrowse: async () => false })).found, false);
+  await assert.rejects(explainFinding(store, { issueKey: 'not a key' }), RangeError);
+  // An unlinked project's issues are no longer explained.
+  await store.setConfig('repos', []);
+  assert.equal((await explainFinding(store, { issueKey: findings[0].issueKey })).found, false);
+});
+
+test('MCP explain_finding tool', async () => {
+  const { call } = await mcpSetup();
+  const list = JSON.parse((await call({ jsonrpc: '2.0', id: 1, method: 'tools/list' })).body);
+  assert.deepEqual(list.result.tools.map((tool) => tool.name), ['get_security_posture', 'list_open_findings', 'explain_finding']);
+  const ok = JSON.parse((await call({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'explain_finding', arguments: { issueKey: 'SEC-1' } } })).body);
+  assert.equal(ok.result.structuredContent.found, true);
+  const bad = JSON.parse((await call({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'explain_finding', arguments: {} } })).body);
+  assert.equal(bad.result.isError, true);
+});
+
+test('score history feeds the posture trend and restarts on a new repo', async () => {
+  const { store, jira } = await seeded();
+  await processReport(fixture('scan-b.json'), REPO, { source: 'ci', store, jira });
+  const [project] = (await getSecurityPosture(store, {})).projects;
+  assert.deepEqual(project.trend.map((point) => point.score), [fixture('scan-a.json').summary.score, fixture('scan-b.json').summary.score]);
+  for (let i = 0; i < MAX_HISTORY_POINTS + 5; i += 1) await processReport(fixture('scan-b.json'), REPO, { source: 'ci', store, jira });
+  assert.equal((await store.getConfig(historyKey('SEC'))).points.length, MAX_HISTORY_POINTS);
+  const fork = { ...REPO, repoUrl: 'https://github.com/other/fork' };
+  await store.setConfig('repos', [fork]);
+  await processReport(fixture('scan-a.json'), fork, { source: 'ci', store, jira });
+  assert.equal((await store.getConfig(historyKey('SEC'))).points.length, 1);
 });

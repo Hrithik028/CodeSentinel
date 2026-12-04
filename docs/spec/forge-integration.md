@@ -51,14 +51,14 @@ Issue format (from `buildIssuePayload`):
 | --- | --- | --- | --- |
 | `webtrigger` | `ingest-trigger` | `ingest-fn` | CI report ingestion |
 | `webtrigger` | `mcp-trigger` | `mcp-fn` | MCP JSON-RPC endpoint ([tools](mcp-tools.md)) |
-| `rovo:mcp` | `codesentinel-mcp` | actions `get-security-posture`, `list-open-findings` | Rovo MCP tools for Rovo Studio agents and MCP clients |
+| `rovo:mcp` | `codesentinel-mcp` | actions `get-security-posture`, `list-open-findings`, `explain-finding` | Rovo MCP tools for Rovo Studio agents and MCP clients |
 | `jira:projectPage` | `config-page` | Custom UI `config` | Link repo, PAT, scan token, LLM opt-in, Scan now |
-| `jira:dashboardGadget` | `posture-gadget` | Custom UI `gadget` | Score, severity counts, findings, delta |
+| `jira:dashboardGadget` | `posture-gadget` | Custom UI `gadget` | Score, severity counts, findings, delta, score trend over the last scans (`config:history:<KEY>`, up to 30 points, restarted when the project is linked to another repo) |
 | `jira:issueAction` | `suggest-fix` | Custom UI `suggest-fix` | LLM fix suggestion as a comment (opt-in) |
 | `scheduledTrigger` | `hourly-rescan` | `rescan-fn` | Re-scan every linked repo hourly |
 | `consumer` | `scan-consumer` | `scan-worker-fn` | Resumable GitHub scans (`scan-queue`) |
-| `action` ×2 | `get-security-posture`, `list-open-findings` | `rovo-posture-fn`, `rovo-findings-fn` | Rovo actions |
-| `rovo:agent` | `codesentinel-agent` | — | Rovo agent that uses both actions |
+| `action` ×4 | `get-security-posture`, `list-open-findings`, `explain-finding`, `start-security-scan` | `rovo-posture-fn`, `rovo-findings-fn`, `rovo-explain-fn`, `rovo-scan-fn` | Rovo actions. `start-security-scan` queues an app-side scan and requires project administration, like the Scan now button |
+| `rovo:agent` | `codesentinel-agent` | — | Rovo agent that uses all four actions |
 
 Function `scan-now-fn` is the Custom UI resolver behind the config page (`scanNow`, `saveRepo`, `getStatus`, …).
 
