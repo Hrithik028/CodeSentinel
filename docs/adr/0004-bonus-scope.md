@@ -9,8 +9,8 @@
 | Bonus | In scope | Delivered by |
 | --- | --- | --- |
 | Marketplace | Yes | Listing submitted early; the review ticket link is enough for judging |
-| Rovo agent | Yes | `rovo:agent` "CodeSentinel Security Analyst" with actions `getSecurityPosture` and `listOpenFindings` |
-| Atlassian MCP | Yes | `rovo:mcp` module `codesentinel-mcp` exposing the three read-only Rovo actions as tools for Rovo Studio agents and MCP clients; plus the `mcp-trigger` web trigger with JSON-RPC `initialize`, `tools/list` and `tools/call`, exposing `get_security_posture` and `list_open_findings` |
+| Rovo agent | Yes | `rovo:agent` "CodeSentinel Security Analyst" with actions `get-security-posture`, `list-open-findings`, `explain-finding` and `start-security-scan` |
+| Atlassian MCP | Yes | `rovo:mcp` module `codesentinel-mcp` exposing the three read-only Rovo actions as tools for Rovo Studio agents and MCP clients; plus the `mcp-trigger` web trigger with JSON-RPC `initialize`, `tools/list` and `tools/call`, exposing `get_security_posture`, `list_open_findings` and `explain_finding` |
 | Teamwork Graph | **No** | — |
 
 ## Why not Teamwork Graph
