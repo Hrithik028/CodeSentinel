@@ -1,0 +1,99 @@
+1
+00:00:00,700 --> 00:00:04,154
+Finding a vulnerability is rarely the problem.
+
+2
+00:00:04,104 --> 00:00:05,663
+Getting it fixed is.
+
+3
+00:00:07,164 --> 00:00:12,876
+Line 9 of server.js builds a SQL query from whatever the user types.
+
+4
+00:00:14,998 --> 00:00:18,868
+CodeSentinel links the repository to a Jira project.
+
+5
+00:00:18,818 --> 00:00:20,458
+One click scans it.
+
+6
+00:00:20,458 --> 00:00:24,316
+Or every push to main does, through GitHub Actions.
+
+7
+00:00:26,480 --> 00:00:30,391
+Every serious finding becomes exactly one Jira issue.
+
+8
+00:00:30,341 --> 00:00:33,459
+Scan again, and nothing is duplicated.
+
+9
+00:00:35,610 --> 00:00:44,225
+SEC-6 is that SQL injection: the file, the line, the code with secrets masked, and how to fix it.
+
+10
+00:00:46,324 --> 00:00:48,447
+It's open because of a revert.
+
+11
+00:00:48,397 --> 00:00:53,491
+Earlier this week, one commit fixed the bug with a parameterized query.
+
+12
+00:00:55,646 --> 00:00:57,689
+Nobody touched the ticket.
+
+13
+00:00:57,639 --> 00:01:04,950
+The next scan no longer found the bug, so CodeSentinel closed SEC-3 on its own, and said why.
+
+14
+00:01:04,950 --> 00:01:08,781
+When the revert brought the bug back, it opened SEC-6.
+
+15
+00:01:08,781 --> 00:01:10,985
+Nothing slips through quietly.
+
+16
+00:01:13,152 --> 00:01:19,106
+The dashboard gadget shows the grade, every open finding, and the score trend.
+
+17
+00:01:21,226 --> 00:01:23,914
+Ask the Rovo agent about a finding.
+
+18
+00:01:23,864 --> 00:01:30,396
+It answers from the live scan data: what the bug is, why it matters, and how to fix it.
+
+19
+00:01:32,564 --> 00:01:34,203
+And it can act.
+
+20
+00:01:34,153 --> 00:01:37,393
+It checks with you first, then queues the scan.
+
+21
+00:01:39,558 --> 00:01:43,523
+Any other AI tool gets the same data through MCP.
+
+22
+00:01:43,473 --> 00:01:49,010
+Three read-only tools, with secrets masked before anything leaves.
+
+23
+00:01:51,060 --> 00:01:52,404
+CodeSentinel.
+
+24
+00:01:52,354 --> 00:01:55,418
+Security findings become Jira work.
+
+25
+00:01:55,418 --> 00:01:57,636
+Fixed work closes itself.
