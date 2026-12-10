@@ -1,5 +1,9 @@
 # CodeSentinel
 
+<p align="center"><img src="docs/assets/codesentinel-logo.png" alt="CodeSentinel logo" width="160"></p>
+
+**[Watch the 2-minute demo](https://youtu.be/j9gppublO8E)** · [Devpost](https://devpost.com/software/codesentinel-security-findings-as-tracked-jira-work) · [Marketplace](https://marketplace.atlassian.com/apps/603123223) · [Jira (Forge) integration](#jira-forge-integration)
+
 CodeSentinel is an AI-aware quality-gate project whose first working component is a local-first static security scanner. The shipped MVP includes a browser dashboard, a command-line interface, a reusable scanning engine, twelve explainable security rules, a deliberately vulnerable sample project, and automated tests.
 
 No source code is uploaded and no third-party package is required.
@@ -98,6 +102,34 @@ npm run scan -- <folder> [--json]
 ## Jira (Forge) integration
 
 CodeSentinel ships as an Atlassian Forge app for Codegeist 2026. The app turns critical and high findings into Jira issues and closes them when they are fixed. It also shows posture on a dashboard gadget and through Rovo and MCP. Start with [the integration spec](docs/spec/forge-integration.md) and [judge setup](docs/judge-setup.md). Design decisions are recorded in [`docs/adr/`](docs/adr).
+
+### Demo video
+
+[![CodeSentinel: Security Findings That Close Themselves in Jira (Codegeist 2026 demo)](https://img.youtube.com/vi/j9gppublO8E/maxresdefault.jpg)](https://youtu.be/j9gppublO8E)
+
+[Watch the 2-minute demo on YouTube](https://youtu.be/j9gppublO8E). It follows one SQL injection end to end: found in the code, filed in Jira, fixed in a commit, closed automatically, then reintroduced by a revert and reopened. It also shows the dashboard gadget, the Rovo agent explaining a finding and starting a scan, and the read-only MCP tools.
+
+| Time | Chapter |
+| --- | --- |
+| 0:00 | Intro: the vulnerable code |
+| 0:14 | Link a repository and scan from Jira |
+| 0:25 | One Jira issue per finding, no duplicates |
+| 0:45 | The fix closes the issue on its own |
+| 1:12 | Security posture dashboard |
+| 1:22 | Rovo agent explains and scans |
+| 1:38 | MCP tools for any AI client |
+| 1:50 | Wrap-up |
+
+The full narration and scene list is in [`docs/demo-script.md`](docs/demo-script.md), and English captions are in [`docs/video/codesentinel-demo.en.srt`](docs/video/codesentinel-demo.en.srt).
+
+### Links
+
+| Item | Link |
+| --- | --- |
+| Devpost entry | [CodeSentinel: security findings as tracked Jira work](https://devpost.com/software/codesentinel-security-findings-as-tracked-jira-work) |
+| Marketplace listing | [CodeSentinel on Atlassian Marketplace](https://marketplace.atlassian.com/apps/603123223) |
+| Demo repository | [Hrithik028/codesentinel-demo](https://github.com/Hrithik028/codesentinel-demo) |
+| Judge setup | [`docs/judge-setup.md`](docs/judge-setup.md) |
 
 ## WorkflowHQ development linking
 

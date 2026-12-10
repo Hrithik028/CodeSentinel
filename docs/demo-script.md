@@ -1,4 +1,58 @@
-# Demo script (< 5 minutes)
+# Demo script
+
+## Published video (2:00)
+
+[CodeSentinel: Security Findings That Close Themselves in Jira | Codegeist 2026 Demo](https://youtu.be/j9gppublO8E), 1080p at 60 fps. Every scene is a live screen recording on the demo site `one-atlas-cieg.atlassian.net` (Jira project `SEC`) and the [`codesentinel-demo`](https://github.com/Hrithik028/codesentinel-demo) repo. Captions: [`video/codesentinel-demo.en.srt`](video/codesentinel-demo.en.srt).
+
+The story follows one SQL injection: `server.js` line 9, fixed in commit `6a496a9` (SEC-3 closed, score 25 → 35), then brought back by the revert `b1f8137` (SEC-6 opened, score 35 → 25).
+
+| Time | Screen | Narration |
+| --- | --- | --- |
+| 0:00 | Title card | "Finding a vulnerability is rarely the problem. Getting it fixed is." |
+| 0:06 | GitHub: `server.js` in `codesentinel-demo`, line 9 | "Line 9 of server.js builds a SQL query from whatever the user types." |
+| 0:14 | Jira: CodeSentinel project page, **Scan now** | "CodeSentinel links the repository to a Jira project. One click scans it. Or every push to main does, through GitHub Actions." |
+| 0:25 | Jira: SEC issue list | "Every serious finding becomes exactly one Jira issue. Scan again, and nothing is duplicated." |
+| 0:35 | Jira: SEC-6 | "SEC-6 is that SQL injection: the file, the line, the code with secrets masked, and how to fix it." |
+| 0:45 | GitHub: fix commit `6a496a9` | "It's open because of a revert. Earlier this week, one commit fixed the bug with a parameterized query." |
+| 0:55 | Jira: SEC-3 in Done, with the CodeSentinel comment | "Nobody touched the ticket. The next scan no longer found the bug, so CodeSentinel closed SEC-3 on its own, and said why. When the revert brought the bug back, it opened SEC-6. Nothing slips through quietly." |
+| 1:12 | Jira dashboard: CodeSentinel gadget with score trend | "The dashboard gadget shows the grade, every open finding, and the score trend." |
+| 1:20 | Rovo chat: CodeSentinel Security Analyst explains SEC-3 | "Ask the Rovo agent about a finding. It answers from the live scan data: what the bug is, why it matters, and how to fix it." |
+| 1:31 | Rovo chat: "Start a security scan of SEC", confirm | "And it can act. It checks with you first, then queues the scan." |
+| 1:38 | Terminal: MCP `tools/list` and `tools/call` against the MCP web trigger | "Any other AI tool gets the same data through MCP. Three read-only tools, with secrets masked before anything leaves." |
+| 1:50 | Closing card | "CodeSentinel. Security findings become Jira work. Fixed work closes itself." |
+
+The MCP terminal shows only the environment variable names for the endpoint and token, never their values.
+
+### YouTube title and description
+
+Title: **CodeSentinel: Security Findings That Close Themselves in Jira | Codegeist 2026 Demo**
+
+```text
+CodeSentinel is an Atlassian Forge app that turns security scanner findings into tracked Jira work. It scans GitHub repositories for secrets and unsafe code, creates exactly one Jira issue per critical or high finding, and closes the issue on its own when the fix ships.
+
+This demo follows one SQL injection end to end: found in the code, filed in Jira, fixed in a commit, closed automatically, then reintroduced by a revert and reopened. It also shows the dashboard gadget, the Rovo agent explaining a finding and starting a scan, and the read-only MCP tools.
+
+Chapters
+0:00 Intro: the vulnerable code
+0:14 Link a repository and scan from Jira
+0:25 One Jira issue per finding, no duplicates
+0:45 The fix closes the issue on its own
+1:12 Security posture dashboard
+1:22 Rovo agent explains and scans
+1:38 MCP tools for any AI client
+1:50 Wrap-up
+
+Source: https://github.com/Hrithik028/CodeSentinel
+Demo repository: https://github.com/Hrithik028/codesentinel-demo
+Marketplace: https://marketplace.atlassian.com/apps/603123223
+Devpost: https://devpost.com/software/codesentinel-security-findings-as-tracked-jira-work
+
+Built on Atlassian Forge with Rovo and MCP for Codegeist 2026.
+```
+
+## Live walkthrough (< 5 minutes)
+
+A longer script for presenting the app live, including setup steps the video skips.
 
 Target length: 4:30. Record at 1080p, with Jira in a clean browser profile. Have three tabs open: Jira dashboard, GitHub `codesentinel-demo`, and Rovo chat. Record on the Forge demo site (`forge site provision`), which includes Rovo.
 
