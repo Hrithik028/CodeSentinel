@@ -1,6 +1,15 @@
 # Demo script
 
-## Published video (2:00)
+## Submitted video (2:59): 3D overview + live demo
+
+[CodeSentinel: Security Findings That Close Themselves in Jira | Codegeist 2026 (Teaser + Live Demo)](https://youtu.be/GcHvpf0Njlo), 1080p at 60 fps. This is the video on the Devpost entry. Captions: [`video/codesentinel-teaser-and-demo.en.srt`](video/codesentinel-teaser-and-demo.en.srt).
+
+- **0:00–0:59, 3D overview** (rendered in Blender, original music, no voice): code with floating warning, error and padlock objects → finding cards → GitHub Actions report → Jira issue cards → Suggest fix turns the SQL injection into a parameterized query → posture dashboard → Rovo explains SEC-6 and confirms a scan → MCP `tools/list` and `explain_finding` with `[REDACTED]` → "Found. Filed. Fixed." → logo.
+- **0:59–2:59, live demo**: the 2:00 cut below, unchanged, after a 0.8 s crossfade. Add 0:59 to its timestamps.
+
+Chapters: 0:00 Cinematic overview · 0:59 Intro: the vulnerable code · 1:13 Link a repository and scan from Jira · 1:24 One Jira issue per finding, no duplicates · 1:44 The fix closes the issue on its own · 2:11 Security posture dashboard · 2:21 Rovo agent explains and scans · 2:37 MCP tools for any AI client · 2:49 Wrap-up.
+
+## Live demo (2:00)
 
 [CodeSentinel: Security Findings That Close Themselves in Jira | Codegeist 2026 Demo](https://youtu.be/j9gppublO8E), 1080p at 60 fps. Every scene is a live screen recording on the demo site `one-atlas-cieg.atlassian.net` (Jira project `SEC`) and the [`codesentinel-demo`](https://github.com/Hrithik028/codesentinel-demo) repo. Captions: [`video/codesentinel-demo.en.srt`](video/codesentinel-demo.en.srt).
 
