@@ -2,7 +2,7 @@
 
 <p align="center"><img src="docs/assets/codesentinel-logo.png" alt="CodeSentinel logo" width="160"></p>
 
-**[Watch the 2-minute demo](https://youtu.be/j9gppublO8E)** · [Devpost](https://devpost.com/software/codesentinel-security-findings-as-tracked-jira-work) · [Marketplace](https://marketplace.atlassian.com/apps/603123223) · [Jira (Forge) integration](#jira-forge-integration)
+**[Watch the 3-minute demo](https://youtu.be/GcHvpf0Njlo)** · [Devpost](https://devpost.com/software/codesentinel-security-findings-as-tracked-jira-work) · [Marketplace](https://marketplace.atlassian.com/apps/603123223) · [Jira (Forge) integration](#jira-forge-integration)
 
 CodeSentinel is an AI-aware quality-gate project whose first working component is a local-first static security scanner. The shipped MVP includes a browser dashboard, a command-line interface, a reusable scanning engine, twelve explainable security rules, a deliberately vulnerable sample project, and automated tests.
 
@@ -105,22 +105,23 @@ CodeSentinel ships as an Atlassian Forge app for Codegeist 2026. The app turns c
 
 ### Demo video
 
-[![CodeSentinel: Security Findings That Close Themselves in Jira (Codegeist 2026 demo)](https://img.youtube.com/vi/j9gppublO8E/maxresdefault.jpg)](https://youtu.be/j9gppublO8E)
+[![CodeSentinel: Security Findings That Close Themselves in Jira (Codegeist 2026 teaser and live demo)](https://img.youtube.com/vi/GcHvpf0Njlo/maxresdefault.jpg)](https://youtu.be/GcHvpf0Njlo)
 
-[Watch the 2-minute demo on YouTube](https://youtu.be/j9gppublO8E). It follows one SQL injection end to end: found in the code, filed in Jira, fixed in a commit, closed automatically, then reintroduced by a revert and reopened. It also shows the dashboard gadget, the Rovo agent explaining a finding and starting a scan, and the read-only MCP tools.
+[Watch the demo on YouTube](https://youtu.be/GcHvpf0Njlo) (2:59). It opens with a one-minute 3D overview, then the live demo follows one SQL injection end to end: found in the code, filed in Jira, fixed in a commit, closed automatically, then reintroduced by a revert and reopened. It also shows the dashboard gadget, the Rovo agent explaining a finding and starting a scan, and the read-only MCP tools.
 
 | Time | Chapter |
 | --- | --- |
-| 0:00 | Intro: the vulnerable code |
-| 0:14 | Link a repository and scan from Jira |
-| 0:25 | One Jira issue per finding, no duplicates |
-| 0:45 | The fix closes the issue on its own |
-| 1:12 | Security posture dashboard |
-| 1:22 | Rovo agent explains and scans |
-| 1:38 | MCP tools for any AI client |
-| 1:50 | Wrap-up |
+| 0:00 | Cinematic overview |
+| 0:59 | Intro: the vulnerable code |
+| 1:13 | Link a repository and scan from Jira |
+| 1:24 | One Jira issue per finding, no duplicates |
+| 1:44 | The fix closes the issue on its own |
+| 2:11 | Security posture dashboard |
+| 2:21 | Rovo agent explains and scans |
+| 2:37 | MCP tools for any AI client |
+| 2:49 | Wrap-up |
 
-The full narration and scene list is in [`docs/demo-script.md`](docs/demo-script.md), and English captions are in [`docs/video/codesentinel-demo.en.srt`](docs/video/codesentinel-demo.en.srt).
+The full narration and scene list is in [`docs/demo-script.md`](docs/demo-script.md), and English captions are in [`docs/video/codesentinel-teaser-and-demo.en.srt`](docs/video/codesentinel-teaser-and-demo.en.srt). The earlier 2:00 live-only cut is still on [YouTube](https://youtu.be/j9gppublO8E), with captions in [`docs/video/codesentinel-demo.en.srt`](docs/video/codesentinel-demo.en.srt).
 
 ### Links
 

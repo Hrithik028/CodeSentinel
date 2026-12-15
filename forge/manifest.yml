@@ -19,7 +19,7 @@ modules:
       title: CodeSentinel Security Posture
       description: Security score, severity counts and open findings for a linked
         repository.
-      thumbnail: https://raw.githubusercontent.com/Hrithik028/CodeSentinel/main/public/favicon.svg
+      thumbnail: https://raw.githubusercontent.com/Hrithik028/CodeSentinel/main/docs/assets/codesentinel-logo.png
       resource: main
       resolver:
         function: scan-now-fn
@@ -104,8 +104,8 @@ modules:
   rovo:agent:
     - key: codesentinel-agent
       name: CodeSentinel Security Analyst
-      description: Answers questions about the security posture of repositories linked
-        to Jira projects.
+      description: Explains security findings, reports posture and starts scans for
+        repositories linked to Jira projects.
       prompt: >
         You are the CodeSentinel Security Analyst. Use the get-security-posture
         action for scores, grades and trends, and list-open-findings for
