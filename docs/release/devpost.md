@@ -80,7 +80,7 @@ The `rovo:mcp` module `codesentinel-mcp` exposes the three read-only actions as 
 
 ### Best Marketplace published app
 
-CodeSentinel is submitted to the Atlassian Marketplace as a free cloud app (version 2.6.0), with a privacy policy, support link and documentation. The listing is a separate app ID with the same code, so the judge install link keeps working during Marketplace review.
+CodeSentinel is submitted to the Atlassian Marketplace as a free cloud app, with a privacy policy, support link, documentation and a published Privacy & Security questionnaire. It is awaiting Atlassian approval ([ECOHELP-192770](https://ecosystem.atlassian.net/browse/ECOHELP-192770)). The listing is a separate app ID with the same code, so the judge install link keeps working during Marketplace review.
 
 ## Technical explanation (main technology requirement)
 
